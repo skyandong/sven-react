@@ -1,0 +1,382 @@
+.login-page {
+  position: relative;
+  display: flex;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+.tom {
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-55%);
+  animation: tomSwipe 5s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+
+  .tom-body {
+    animation: tomPeek 1.8s ease-in-out infinite;
+  }
+}
+
+.jerry {
+  position: absolute;
+  right: 0;
+  top: 56%;
+  transform: translateY(-50%);
+  animation: jerryDash 4.5s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+
+  .jerry-body {
+    animation: jerryBounce 0.6s ease-in-out infinite;
+  }
+}
+
+.cheese {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cheese-1 {
+  top: 15%;
+  right: 18%;
+  animation: cheeseFloat 3s ease-in-out infinite;
+}
+
+.cheese-2 {
+  bottom: 22%;
+  left: 20%;
+  animation: cheeseFloat 3.5s ease-in-out 0.8s infinite;
+}
+
+.cheese-3 {
+  top: 25%;
+  left: 12%;
+  animation: cheeseFloat 2.8s ease-in-out 1.5s infinite;
+}
+
+.paw-prints {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.paw {
+  font-size: 24px;
+  opacity: 0;
+}
+
+.p1 {
+  animation: pawAppear 4s ease-in-out 0s infinite;
+}
+
+.p2 {
+  animation: pawAppear 4s ease-in-out 1.3s infinite;
+}
+
+.p3 {
+  animation: pawAppear 4s ease-in-out 2.6s infinite;
+}
+
+@keyframes tomPeek {
+  0%, 100% {
+    transform: translateY(-55%) translateX(0);
+  }
+  50% {
+    transform: translateY(-55%) translateX(8px);
+  }
+}
+
+@keyframes tomSwipe {
+  0%, 42%, 58%, 100% {
+    transform: translateY(-55%) translateX(0);
+  }
+  48%, 52% {
+    transform: translateY(-55%) translateX(40px) rotate(-5deg);
+  }
+}
+
+@keyframes jerryBounce {
+  0%, 100% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-58%) rotate(3deg);
+  }
+  60% {
+    transform: translateY(-50%) rotate(-3deg);
+  }
+}
+
+@keyframes jerryDash {
+  0%, 38%, 62%, 100% {
+    right: 0;
+    opacity: 1;
+  }
+  48%, 52% {
+    right: 55%;
+    opacity: 1;
+  }
+}
+
+@keyframes cheeseFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+  75% {
+    transform: translateY(6px) rotate(-3deg);
+  }
+}
+
+@keyframes pawAppear {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(0);
+  }
+  15%, 35% {
+    opacity: 0.8;
+    transform: scale(1) translateY(-8px);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(0.5) translateY(0);
+  }
+}
+
+.login-form {
+  position: relative;
+  z-index: 1;
+  width: 380px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    letter-spacing: -0.64px;
+    @media (max-width: 1024px) {
+      font-size: 28px;
+    }
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 4px;
+
+    .tab {
+      flex: 1;
+      padding: 8px 0;
+      font-size: 15px;
+      font-family: var(--sans);
+      color: var(--text);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+
+      &.active {
+        background: var(--bg);
+        color: var(--text-h);
+        font-weight: 600;
+        box-shadow: var(--shadow);
+      }
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-h);
+    }
+
+    input {
+      padding: 10px 14px;
+      font-size: 16px;
+      font-family: var(--sans);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-h);
+      outline: none;
+      transition: border-color 0.2s;
+
+      &::placeholder {
+        color: var(--text);
+        opacity: 0.5;
+      }
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-bg);
+      }
+    }
+
+    .code-row {
+      display: flex;
+      gap: 10px;
+
+      input {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 10px;
+
+      input {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .country-select {
+      flex-shrink: 0;
+      width: 130px;
+      padding: 10px 8px;
+      font-size: 14px;
+      font-family: var(--sans);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text-h);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 28px;
+      transition: border-color 0.2s;
+
+      &:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-bg);
+      }
+    }
+  }
+
+  .send-code-btn {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: var(--sans);
+    white-space: nowrap;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .error {
+    margin: 0;
+    font-size: 14px;
+    color: #ef4444;
+  }
+
+  .login-btn {
+    padding: 12px 0;
+    font-size: 16px;
+    font-family: var(--sans);
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    letter-spacing: 4px;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .tom {
+    left: -30px;
+    svg {
+      width: 80px;
+      height: auto;
+    }
+  }
+
+  .jerry {
+    right: -15px;
+    svg {
+      width: 70px;
+      height: auto;
+    }
+  }
+
+  .cheese-1 { top: 8%; right: 8%; }
+  .cheese-3 { top: 12%; left: 2%; }
+
+  @keyframes tomSwipe {
+    0%, 42%, 58%, 100% {
+      transform: translateY(-55%) translateX(0);
+    }
+    48%, 52% {
+      transform: translateY(-55%) translateX(20px) rotate(-5deg);
+    }
+  }
+
+  @keyframes jerryDash {
+    0%, 38%, 62%, 100% {
+      right: 0;
+      opacity: 1;
+    }
+    48%, 52% {
+      right: 40%;
+      opacity: 1;
+    }
+  }
+}
